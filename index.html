@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Juan Manuel Martínez Martínez — AP & P2P Specialist</title>
+<meta name="description" content="CV online de Juan Manuel Martínez Martínez, Accounts Payable & Financial Operations Specialist (P2P). Madrid, España.">
+<style>
+  :root{
+    --bg:#0b1020;
+    --bg2:#111833;
+    --card:#151d3b;
+    --accent:#38e1c6;
+    --accent2:#7aa5ff;
+    --text:#e8ecf6;
+    --muted:#9aa4c0;
+    --line:#263156;
+    --radius:14px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);color:var(--text);line-height:1.6;
+  }
+  a{color:var(--accent);text-decoration:none}
+  .container{max-width:1000px;margin:0 auto;padding:0 24px}
+
+  /* ===== NAV ===== */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    background:rgba(11,16,32,.85);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .container{display:flex;align-items:center;justify-content:space-between;height:60px}
+  nav .logo{font-weight:700;letter-spacing:.5px}
+  nav .logo span{color:var(--accent)}
+  nav ul{display:flex;gap:22px;list-style:none;flex-wrap:wrap}
+  nav ul a{color:var(--muted);font-size:.92rem;transition:color .2s}
+  nav ul a:hover{color:var(--accent)}
+  @media(max-width:640px){nav ul{display:none}}
+
+  /* ===== HERO ===== */
+  header{
+    min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;
+    background:radial-gradient(1000px 500px at 80% -10%,rgba(122,165,255,.18),transparent),
+               radial-gradient(800px 500px at 10% 110%,rgba(56,225,198,.14),transparent),
+               var(--bg);
+  }
+  .hero{padding-top:60px}
+  .hero .tag{
+    display:inline-block;border:1px solid var(--accent);color:var(--accent);
+    padding:6px 14px;border-radius:999px;font-size:.8rem;letter-spacing:2px;
+    text-transform:uppercase;margin-bottom:22px;
+  }
+  .hero h1{font-size:clamp(2.4rem,6vw,4rem);line-height:1.1;margin-bottom:10px}
+  .hero h1 .grad{
+    background:linear-gradient(90deg,var(--accent),var(--accent2));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero h2{font-size:clamp(1.05rem,2.4vw,1.4rem);color:var(--muted);font-weight:400;margin-bottom:26px}
+  .hero .contact{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:34px}
+  .hero .contact span{
+    background:var(--card);border:1px solid var(--line);border-radius:999px;
+    padding:8px 16px;font-size:.9rem;color:var(--muted);
+  }
+  .btn{
+    display:inline-block;padding:13px 28px;border-radius:10px;font-weight:600;
+    font-size:.95rem;transition:transform .15s,box-shadow .15s;cursor:pointer;border:none;
+  }
+  .btn-primary{background:linear-gradient(90deg,var(--accent),#2bb8a4);color:#06251f}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(56,225,198,.35)}
+  .btn-ghost{background:transparent;border:1px solid var(--line);color:var(--text);margin-left:10px}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+  .hero .stats{display:flex;gap:40px;margin-top:50px;flex-wrap:wrap}
+  .hero .stats div b{display:block;font-size:1.8rem;color:var(--accent)}
+  .hero .stats div small{color:var(--muted)}
+
+  /* ===== SECCIONES ===== */
+  section{padding:90px 0}
+  section:nth-of-type(even){background:var(--bg2)}
+  .sec-title{font-size:1.9rem;margin-bottom:8px}
+  .sec-title::after{content:"";display:block;width:60px;height:3px;background:var(--accent);margin-top:10px;border-radius:2px}
+  .sec-sub{color:var(--muted);margin-bottom:40px}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}
+  .reveal.visible{opacity:1;transform:none}
+
+  /* ===== SOBRE MÍ ===== */
+  .about{display:grid;grid-template-columns:1.4fr 1fr;gap:40px}
+  @media(max-width:760px){.about{grid-template-columns:1fr}}
+  .about p{color:var(--muted);margin-bottom:16px}
+  .langs{display:flex;flex-direction:column;gap:12px}
+  .lang{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+  .lang b{display:block;margin-bottom:6px}
+  .bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:99px}
+
+  /* ===== SKILLS ===== */
+  .chips{display:flex;flex-wrap:wrap;gap:12px}
+  .chip{
+    background:var(--card);border:1px solid var(--line);border-radius:999px;
+    padding:10px 20px;font-size:.92rem;transition:border-color .2s,color .2s;
+  }
+  .chip:hover{border-color:var(--accent);color:var(--accent)}
+
+  /* ===== EXPERIENCIA ===== */
+  .timeline{position:relative;margin-left:10px;padding-left:34px;border-left:2px solid var(--line)}
+  .job{position:relative;margin-bottom:44px}
+  .job::before{
+    content:"";position:absolute;left:-43px;top:6px;width:16px;height:16px;border-radius:50%;
+    background:var(--bg);border:3px solid var(--accent);
+  }
+  .job h3{font-size:1.15rem}
+  .job .meta{color:var(--accent);font-size:.88rem;margin:4px 0 10px;font-weight:600}
+  .job ul{list-style:none;color:var(--muted)}
+  .job ul li{padding-left:20px;position:relative;margin-bottom:6px;font-size:.95rem}
+  .job ul li::before{content:"▸";position:absolute;left:0;color:var(--accent)}
+
+  /* ===== FORMACIÓN ===== */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:24px;transition:transform .2s,border-color .2s;
+  }
+  .card:hover{transform:translateY(-4px);border-color:var(--accent)}
+  .card .when{color:var(--accent);font-size:.82rem;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+  .card h3{margin:8px 0 4px;font-size:1.05rem}
+  .card p{color:var(--muted);font-size:.9rem}
+
+  /* ===== CONTACTO / FOOTER ===== */
+  footer{background:var(--bg2);border-top:1px solid var(--line);padding:60px 0 30px;text-align:center}
+  footer h2{font-size:1.8rem;margin-bottom:10px}
+  footer p{color:var(--muted);margin-bottom:26px}
+  footer .copy{color:var(--muted);font-size:.8rem;margin-top:40px}
+
+  /* ===== IMPRESIÓN ===== */
+  @media print{
+    nav{display:none}
+    body{background:#fff;color:#111}
+    header{min-height:auto;padding:40px 0;background:#fff}
+    section{padding:24px 0;background:#fff !important}
+    .hero .tag,.btn{border-color:#111;color:#111}
+    .card,.lang,.chip,.hero .contact span{background:#fff;border-color:#ccc;color:#111}
+    a{color:#111}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <div class="logo">JMM<span>.</span></div>
+    <ul>
+      <li><a href="#sobre-mi">Sobre mí</a></li>
+      <li><a href="#habilidades">Habilidades</a></li>
+      <li><a href="#experiencia">Experiencia</a></li>
+      <li><a href="#formacion">Formación</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header>
+  <div class="container hero">
+    <span class="tag">Disponible para nuevas oportunidades</span>
+    <h1>Juan Manuel <span class="grad">Martínez Martínez</span></h1>
+    <h2>Accounts Payable &amp; Financial Operations Specialist (P2P)</h2>
+    <div class="contact">
+      <span>📍 Madrid, España</span>
+      <span>📞 +34 611 044 615</span>
+      <span>✉️ <!-- TODO: añade tu email -->tu-email@ejemplo.com</span>
+      <span>🌐 linkedin.com/in/tu-perfil</span>
+    </div>
+    <a class="btn btn-primary" href="Juan_Manuel_Martinez_Finance_EN.pdf" download>⬇ Descargar CV (PDF)</a>
+    <button class="btn btn-ghost" onclick="window.print()">🖨 Imprimir</button>
+    <div class="stats">
+      <div><b>5+</b><small>años en operaciones financieras</small></div>
+      <div><b>300+</b><small>sitios gestionados (Hanson UK)</small></div>
+      <div><b>2</b><small>idiomas: ES nativo · EN avanzado</small></div>
+    </div>
+  </div>
+</header>
+
+<section id="sobre-mi">
+  <div class="container">
+    <h2 class="sec-title">Sobre mí</h2>
+    <p class="sec-sub">Perfil profesional</p>
+    <div class="about reveal">
+      <div>
+        <p>Profesional con más de <strong>5 años de experiencia</strong> en operaciones financieras, cuentas a pagar y el ciclo <strong>Procure-to-Pay (P2P)</strong>: conciliaciones bancarias e intercompañía, control de gastos, cierre mensual e informes de KPI.</p>
+        <p>Combino una formación en gestión de operaciones y control de costes con estudios en <strong>Finanzas y Administración</strong>. Uso avanzado de <strong>SAP, Excel y herramientas de análisis de datos</strong>, con foco en la mejora continua de procesos y el control interno.</p>
+        <p>He liderado equipos de procesamiento de facturas en el Reino Unido y actualmente trabajo como especialista P2P senior en Madrid, diseñando automatizaciones para reducir tareas manuales.</p>
+      </div>
+      <div class="langs">
+        <div class="lang"><b>Español — Nativo</b><div class="bar"><i style="width:100%"></i></div></div>
+        <div class="lang"><b>Inglés — Avanzado (C1)</b><div class="bar"><i style="width:85%"></i></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="habilidades">
+  <div class="container">
+    <h2 class="sec-title">Habilidades</h2>
+    <p class="sec-sub">Competencias clave</p>
+    <div class="chips reveal">
+      <span class="chip">Accounts Payable (AP) y ciclo P2P</span>
+      <span class="chip">Conciliación bancaria e intercompañía</span>
+      <span class="chip">Cierre mensual y reporting financiero</span>
+      <span class="chip">Control interno y cumplimiento</span>
+      <span class="chip">Gestión y análisis de KPI</span>
+      <span class="chip">SAP</span>
+      <span class="chip">Excel avanzado</span>
+      <span class="chip">Celonis</span>
+      <span class="chip">Mejora y automatización de procesos</span>
+      <span class="chip">Liderazgo y gestión de equipos</span>
+    </div>
+  </div>
+</section>
+
+<section id="experiencia">
+  <div class="container">
+    <h2 class="sec-title">Experiencia profesional</h2>
+    <p class="sec-sub">Trayectoria</p>
+    <div class="timeline">
+
+      <div class="job reveal">
+        <h3>Senior Accounting P2P Specialist — Geely</h3>
+        <div class="meta">Mar. 2026 – Actualidad · Madrid (Híbrido)</div>
+        <ul>
+          <li>Gestión integral de P2P y cuentas a pagar: procesamiento de facturas preciso y puntual.</li>
+          <li>Conciliaciones bancarias y de cuentas; investigación de discrepancias.</li>
+          <li>Revisión y aprobación de gastos de empleados según políticas y controles.</li>
+          <li>Informes KPI para clientes internos y visibilidad de niveles de servicio.</li>
+          <li>Diseño de automatizaciones para reducir tareas manuales y mejorar la productividad.</li>
+          <li>Punto de referencia técnico en P2P/AP, dando soporte a otros equipos.</li>
+        </ul>
+      </div>
+
+      <div class="job reveal">
+        <h3>Accounts Specialist — Geely</h3>
+        <div class="meta">Abr. 2025 – Feb. 2026 · Madrid (Híbrido)</div>
+        <ul>
+          <li>Gestión end-to-end del procesamiento de facturas dentro del proceso P2P.</li>
+          <li>Ejecución de pagos y seguimiento de partidas pendientes para pagos puntuales a proveedores.</li>
+          <li>Conciliaciones bancarias y de clientes; informes AP KPI.</li>
+          <li>Participación en mejora, estandarización y digitalización de procesos.</li>
+        </ul>
+      </div>
+
+      <div class="job reveal">
+        <h3>Team Leader, UK Invoice Processing Team — Heidelberg Materials (Hanson UK)</h3>
+        <div class="meta">Ene. 2023 – Abr. 2025 · Chipping Sodbury, Reino Unido (Híbrido)</div>
+        <ul>
+          <li>Supervisión del equipo de procesamiento de facturas: cumplimiento de procedimientos y calidad.</li>
+          <li>Formación y mentoría para mejorar productividad y precisión.</li>
+          <li>Comunicación de KPIs del plan anual; evaluación de desempeño y coaching.</li>
+        </ul>
+      </div>
+
+      <div class="job reveal">
+        <h3>Senior Central Purchase Administrator — Hanson UK</h3>
+        <div class="meta">Ago. 2021 – Ene. 2023 · Bristol, Reino Unido</div>
+        <ul>
+          <li>Gestión de pedidos y solicitudes a proveedores en una red de más de 300 sitios.</li>
+          <li>Informes diarios de seguimiento de acuerdos marco; resolución de consultas de facturas con proveedores.</li>
+          <li>Colaboración con Compras para validar precios y condiciones en licitaciones.</li>
+        </ul>
+      </div>
+
+      <div class="job reveal">
+        <h3>Accounts Payable Senior Administrator — Hanson UK</h3>
+        <div class="meta">Mar. 2021 – Jul. 2021 · Bristol, Reino Unido</div>
+        <ul>
+          <li>Procesamiento de facturas y ejecución de pagos; conciliación de cuentas.</li>
+          <li>Gestión de consultas de proveedores; hojas de cálculo Excel diarias, semanales y mensuales.</li>
+        </ul>
+      </div>
+
+      <div class="job reveal">
+        <h3>Team Leader — Parsons Bakery</h3>
+        <div class="meta">Oct. 2015 – Feb. 2021 · Bristol, Reino Unido</div>
+        <ul>
+          <li>Organización y coordinación del equipo para cumplir objetivos operativos.</li>
+        </ul>
+      </div>
+
+      <div class="job reveal">
+        <h3>Construction Manager — Ayesa</h3>
+        <div class="meta">Oct. 2010 – Mar. 2013 · Cuenca, España</div>
+        <ul>
+          <li>Supervisión de calidad técnica en obra; control de mediciones y presupuestos con objetivos mensuales.</li>
+        </ul>
+      </div>
+
+      <div class="job reveal">
+        <h3>Construction Manager — Rover Alcisa</h3>
+        <div class="meta">Oct. 2007 – Ago. 2010 · Valencia, España</div>
+        <ul>
+          <li>Gestión de relaciones con proveedores y clientes; planificación de obra; 100% de seguridad en obra.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="formacion">
+  <div class="container">
+    <h2 class="sec-title">Formación</h2>
+    <p class="sec-sub">Educación y cursos</p>
+    <div class="cards reveal">
+      <div class="card"><span class="when">2025 – Actualidad</span><h3>Grado Superior en Finanzas y Administración</h3><p>Ilerna</p></div>
+      <div class="card"><span class="when">2020 – 2022</span><h3>Grado Superior en Desarrollo de Aplicaciones Web</h3><p>Ilerna</p></div>
+      <div class="card"><span class="when">2002 – 2005</span><h3>Grado en Ingeniería Civil</h3><p>Universidad de Córdoba</p></div>
+      <div class="card"><span class="when">2024</span><h3>Full Stack Web Development Bootcamp</h3><p>HyperionDev</p></div>
+    </div>
+  </div>
+</section>
+
+<footer id="contacto">
+  <div class="container">
+    <h2>¿Hablamos?</h2>
+    <p>Estoy abierto a oportunidades en finanzas, P2P, cuentas a pagar y liderazgo de equipos. Contacta conmigo:</p>
+    <a class="btn btn-primary" href="mailto:tu-email@ejemplo.com">✉ Escríbeme</a>
+    <a class="btn btn-ghost" href="tel:+34611044615">📞 +34 611 044 615</a>
+    <p class="copy">© 2026 Juan Manuel Martínez Martínez · Madrid, España</p>
+  </div>
+</footer>
+
+<script>
+  // Animación de aparición al hacer scroll
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
