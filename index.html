@@ -25,6 +25,11 @@
   }
   a{color:var(--accent);text-decoration:none}
   .container{max-width:1000px;margin:0 auto;padding:0 24px}
+  .language-switch{display:flex;gap:6px;margin-left:auto}
+  .lang-btn{border:1px solid var(--line);background:var(--card);color:var(--muted);padding:7px 12px;border-radius:8px;cursor:pointer;font-weight:700}
+  .lang-btn.active{background:var(--accent);border-color:var(--accent);color:#07131b}
+  .cv-downloads{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  @media(max-width:700px){nav .container{flex-wrap:wrap;padding-top:10px;padding-bottom:10px}nav ul{order:3;width:100%;overflow-x:auto}.language-switch{margin-left:auto}}
 
   /* ===== NAV ===== */
   nav{
@@ -151,6 +156,10 @@
 <nav>
   <div class="container">
     <div class="logo">Juan Manuel Martinez<span>.</span></div>
+    <div class="language-switch" aria-label="Select language">
+      <button type="button" class="lang-btn active" data-lang="es" onclick="setLanguage('es')">ES</button>
+      <button type="button" class="lang-btn" data-lang="en" onclick="setLanguage('en')">EN</button>
+    </div>
     <ul>
       <li><a href="#sobre-mi">Sobre mí</a></li>
       <li><a href="#habilidades">Habilidades</a></li>
@@ -176,7 +185,10 @@
        in Ver perfil de LinkedIn ↗
       </a>
     </div>
-    <a class="btn btn-primary" href="Juan_Manuel_Martinez_Finance_EN.pdf" download>⬇ Descargar CV (PDF)</a>
+    <div class="cv-downloads">
+      <a class="btn btn-primary" href="CV_Juan_Manuel_ES.pdf" download data-es="⬇ Descargar CV en español" data-en="⬇ Download CV in Spanish">⬇ Descargar CV en español</a>
+      <a class="btn btn-ghost" href="CV_Juan_Manuel_EN.pdf" download data-es="⬇ Descargar CV en inglés" data-en="⬇ Download CV in English">⬇ Descargar CV en inglés</a>
+    </div>
     <button class="btn btn-ghost" onclick="window.print()">🖨 Imprimir</button>
     <div class="stats">
       <div><b>5+</b><small>años en operaciones financieras</small></div>
@@ -334,6 +346,33 @@
 </footer>
 
 <script>
+
+  const translations = {"Sobre mí": "About me", "Habilidades": "Skills", "Experiencia": "Experience", "Formación": "Education", "Contacto": "Contact", "📍 Madrid, España": "📍 Madrid, Spain", "in Ver perfil de LinkedIn ↗": "in View LinkedIn profile ↗", "🖨 Imprimir": "🖨 Print", "5+": "5+", "años en operaciones financieras": "years in financial operations", "sitios gestionados (Hanson UK)": "sites managed (Hanson UK)", "idiomas: ES nativo · EN avanzado": "languages: native Spanish · advanced English", "Perfil profesional": "Professional profile", "Profesional con más de ": "Professional with over ", " años de experiencia": " years of experience", " en operaciones financieras, cuentas a pagar y el ciclo ": " in financial operations, accounts payable and the ", ": conciliaciones bancarias e intercompañía, control de gastos, cierre mensual e informes de KPI.": ": bank and intercompany reconciliations, expense control, month-end closing and KPI reporting.", "Combino una formación en gestión de operaciones y control de costes con estudios en ": "I combine a background in operations management and cost control with studies in ", ". Uso avanzado de ": " . I have advanced skills in ", ", con foco en la mejora continua de procesos y el control interno.": ", focusing on continuous process improvement and internal controls.", "He liderado equipos de procesamiento de facturas en el Reino Unido y actualmente trabajo como especialista P2P senior en Madrid, diseñando automatizaciones para reducir tareas manuales.": "I have led invoice processing teams in the UK and currently work as a Senior P2P Specialist in Madrid, designing automation to reduce manual tasks.", "Español — Nativo": "Spanish — Native", "Inglés — Avanzado (C1)": "English — Advanced (C1)", "Competencias clave": "Key competencies", "Accounts Payable (AP) y ciclo P2P": "Accounts Payable (AP) and P2P cycle", "Conciliación bancaria e intercompañía": "Bank and intercompany reconciliations", "Cierre mensual y reporting financiero": "Month-end closing and financial reporting", "Control interno y cumplimiento": "Internal controls and compliance", "Gestión y análisis de KPI": "KPI management and analysis", "Excel avanzado": "Advanced Excel", "Mejora y automatización de procesos": "Process improvement and automation", "Liderazgo y gestión de equipos": "Leadership and team management", "Experiencia profesional": "Professional experience", "Trayectoria": "Career history", "Mar. 2026 – Actualidad · Madrid (Híbrido)": "Mar 2026 – Present · Madrid (Hybrid)", "Gestión integral de P2P y cuentas a pagar: procesamiento de facturas preciso y puntual.": "End-to-end P2P and accounts payable management, ensuring accurate and timely invoice processing.", "Conciliaciones bancarias y de cuentas; investigación de discrepancias.": "Bank and account reconciliations; investigation of discrepancies.", "Revisión y aprobación de gastos de empleados según políticas y controles.": "Review and approval of employee expenses in line with policies and controls.", "Informes KPI para clientes internos y visibilidad de niveles de servicio.": "KPI reporting for internal stakeholders and service-level visibility.", "Diseño de automatizaciones para reducir tareas manuales y mejorar la productividad.": "Design of automations to reduce manual tasks and improve productivity.", "Punto de referencia técnico en P2P/AP, dando soporte a otros equipos.": "Technical point of contact for P2P/AP, supporting other teams.", "Abr. 2025 – Feb. 2026 · Madrid (Híbrido)": "Apr 2025 – Feb 2026 · Madrid (Hybrid)", "Gestión end-to-end del procesamiento de facturas dentro del proceso P2P.": "End-to-end invoice processing within the P2P process.", "Ejecución de pagos y seguimiento de partidas pendientes para pagos puntuales a proveedores.": "Payment execution and follow-up of outstanding items to ensure timely supplier payments.", "Conciliaciones bancarias y de clientes; informes AP KPI.": "Bank and customer reconciliations; AP KPI reporting.", "Participación en mejora, estandarización y digitalización de procesos.": "Contributed to process improvement, standardisation and digitalisation.", "Ene. 2023 – Abr. 2025 · Chipping Sodbury, Reino Unido (Híbrido)": "Jan 2023 – Apr 2025 · Chipping Sodbury, UK (Hybrid)", "Supervisión del equipo de procesamiento de facturas: cumplimiento de procedimientos y calidad.": "Supervised the invoice processing team, ensuring compliance with procedures and quality standards.", "Formación y mentoría para mejorar productividad y precisión.": "Training and mentoring to improve productivity and accuracy.", "Comunicación de KPIs del plan anual; evaluación de desempeño y coaching.": "Communicated annual-plan KPIs; performance reviews and coaching.", "Ago. 2021 – Ene. 2023 · Bristol, Reino Unido": "Aug 2021 – Jan 2023 · Bristol, UK", "Gestión de pedidos y solicitudes a proveedores en una red de más de 300 sitios.": "Managed purchase orders and supplier requests across a network of more than 300 sites.", "Informes diarios de seguimiento de acuerdos marco; resolución de consultas de facturas con proveedores.": "Daily framework-agreement tracking reports; resolution of supplier invoice queries.", "Colaboración con Compras para validar precios y condiciones en licitaciones.": "Worked with Procurement to validate prices and terms in tenders.", "Mar. 2021 – Jul. 2021 · Bristol, Reino Unido": "Mar 2021 – Jul 2021 · Bristol, UK", "Procesamiento de facturas y ejecución de pagos; conciliación de cuentas.": "Invoice processing and payment execution; account reconciliations.", "Gestión de consultas de proveedores; hojas de cálculo Excel diarias, semanales y mensuales.": "Handled supplier queries and prepared daily, weekly and monthly Excel spreadsheets.", "Oct. 2015 – Feb. 2021 · Bristol, Reino Unido": "Oct 2015 – Feb 2021 · Bristol, UK", "Organización y coordinación del equipo para cumplir objetivos operativos.": "Organised and coordinated the team to meet operational targets.", "Oct. 2010 – Mar. 2013 · Cuenca, España": "Oct 2010 – Mar 2013 · Cuenca, Spain", "Supervisión de calidad técnica en obra; control de mediciones y presupuestos con objetivos mensuales.": "Supervised technical quality on construction sites; monitored measurements and budgets against monthly targets.", "Oct. 2007 – Ago. 2010 · Valencia, España": "Oct 2007 – Aug 2010 · Valencia, Spain", "Gestión de relaciones con proveedores y clientes; planificación de obra; 100% de seguridad en obra.": "Managed supplier and client relationships, construction planning and a 100% site safety record.", "Educación y cursos": "Education and courses", "2025 – Actualidad": "2025 – Present", "Grado Superior en Finanzas y Administración": "Higher Vocational Diploma in Finance and Administration", "2020 – 2022": "2020 – 2022", "Grado Superior en Desarrollo de Aplicaciones Web": "Higher Vocational Diploma in Web Application Development", "Grado en Ingeniería Civil": "BSc in Civil Engineering", "Universidad de Córdoba": "University of Córdoba", "¿Hablamos?": "Let’s talk!", "Estoy abierto a oportunidades en finanzas, P2P, cuentas a pagar y liderazgo de equipos. Contacta conmigo:": "I am open to opportunities in finance, P2P, accounts payable and team leadership. Get in touch:", "✉ Escríbeme": "✉ Email me", "© 2026 Juan Manuel Martínez Martínez · Madrid, España": "© 2026 Juan Manuel Martínez Martínez · Madrid, Spain", "Profesional con más de": "Professional with over", "5 años de experiencia": "5 years of experience", "en operaciones financieras, cuentas a pagar y el ciclo": "in financial operations, accounts payable and the", "Procure-to-Pay (P2P)": "Procure-to-Pay (P2P)", "Combino una formación en gestión de operaciones y control de costes con estudios en": "I combine a background in operations management and cost control with studies in", "Finanzas y Administración": "Finance and Administration", ". Uso avanzado de": ". I have advanced skills in", "SAP, Excel y herramientas de análisis de datos": "SAP, Excel and data analysis tools", "Más de 5 años": "Over 5 years", "Mar. 2026 – Actualidad": "Mar 2026 – Present", "Actualidad": "Present"};
+  function setLanguage(lang) {
+    document.documentElement.lang = lang;
+    document.title = lang === 'en' ? 'Juan Manuel Martínez Martínez — AP & P2P Specialist' : 'Juan Manuel Martínez Martínez — AP & P2P Specialist';
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.content = lang === 'en' ? 'Online CV of Juan Manuel Martínez Martínez, Accounts Payable & Financial Operations Specialist (P2P). Madrid, Spain.' : 'CV online de Juan Manuel Martínez Martínez, Accounts Payable & Financial Operations Specialist (P2P). Madrid, España.';
+    document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.lang === lang));
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walker.nextNode())) {
+      const original = node.nodeValue;
+      const trimmed = original.trim();
+      if (!trimmed) continue;
+      if (lang === 'en' && Object.prototype.hasOwnProperty.call(translations, trimmed)) {
+        node.nodeValue = original.replace(trimmed, translations[trimmed]);
+      } else if (lang === 'es') {
+        const reverse = Object.entries(translations).find(([es, en]) => en === trimmed);
+        if (reverse) node.nodeValue = original.replace(trimmed, reverse[0]);
+      }
+    }
+    document.querySelectorAll('.cv-downloads a').forEach(a => a.textContent = a.dataset[lang]);
+    localStorage.setItem('cv-language', lang);
+  }
+  const savedLanguage = localStorage.getItem('cv-language') || 'es';
+  if (savedLanguage !== 'es') setLanguage(savedLanguage);
+
   // Animación de aparición al hacer scroll
   const obs = new IntersectionObserver(entries => {
     entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
