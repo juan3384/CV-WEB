@@ -284,7 +284,7 @@
       <p class="copy">© 2026 Juan Manuel Martínez Martínez · <span data-es="Madrid, España" data-en="Madrid, Spain">Madrid, España</span></p>
       <div class="visitor-counter" aria-live="polite">
         <span data-es="👁 Visitas a mi perfil" data-en="👁 Profile visits">👁 Visitas a mi perfil</span>
-        <span id="visitor-count">—</span>
+        <div id="visitor-count">Cargando…</div>
       </div>
     </div>
   </footer>
@@ -331,26 +331,19 @@
   </script>
 
   <!-- GoatCounter: visitor statistics -->
-  <script data-goatcounter="https://juan3384-cv.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+  <!-- Load GoatCounter synchronously so its visitor-count API is ready below. -->
+  <script data-goatcounter="https://juan3384-cv.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
   <script>
-    // The GoatCounter script loads asynchronously; wait until its counter API is ready.
-    (function showVisitorCount() {
-      let attempts = 0;
-      const timer = window.setInterval(() => {
-        attempts++;
-        if (window.goatcounter && typeof window.goatcounter.visit_count === 'function') {
-          window.clearInterval(timer);
-          window.goatcounter.visit_count({
-            append: '#visitor-count',
-            no_branding: true,
-            style: 'font: inherit; color: #38e1c6;'
-          });
-        } else if (attempts >= 40) {
-          window.clearInterval(timer);
-          document.getElementById('visitor-count').textContent = '—';
-        }
-      }, 250);
-    })();
+    // Display the page-view total after count.js has loaded.
+    if (window.goatcounter && typeof window.goatcounter.visit_count === 'function') {
+      window.goatcounter.visit_count({
+        append: '#visitor-count',
+        no_branding: true,
+        style: 'font: inherit; color: #38e1c6;'
+      });
+    } else {
+      document.getElementById('visitor-count').textContent = 'No disponible';
+    }
   </script>
 </body>
 </html>
